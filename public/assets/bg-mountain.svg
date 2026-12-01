@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8b04b" stop-opacity=".0"/><stop offset="1" stop-color="#e8b04b" stop-opacity=".22"/></linearGradient></defs>
+<rect width="1600" height="420" fill="url(#s)"/><circle cx="1210" cy="150" r="46" fill="#e8b04b" opacity=".28"/>
+<path d="M0 330 L220 210 L330 270 L520 120 L640 220 L760 160 L900 290 L1060 190 L1250 300 L1420 220 L1600 320 V420 H0Z" fill="#2f5088" opacity=".10"/>
+<path d="M0 360 L180 290 L300 330 L470 240 L600 320 L760 250 L930 340 L1100 270 L1300 345 L1460 290 L1600 350 V420 H0Z" fill="#14284b" opacity=".10"/>
+<path d="M980 330 L1090 190 L1130 215 L1190 130 L1250 215 L1290 190 L1400 330Z" fill="#14284b" opacity=".13"/><path d="M1170 150 L1190 130 L1210 150 L1195 158 L1180 152Z" fill="#fff" opacity=".5"/>
+<path d="M0 390 Q400 350 800 385 T1600 380 V420 H0Z" fill="#1f6b4f" opacity=".14"/>
+<g fill="#14284b" opacity=".2"><path d="M140 390 V340 M140 345 q-30 -20 -50 -8 q25 -8 50 4 M140 345 q30 -22 54 -8 q-26 -6 -54 4 M140 340 q-24 -26 -34 -20 q18 -8 34 14 M140 340 q24 -26 38 -18 q-20 -8 -38 12" stroke="#14284b" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="140" cy="334" rx="62" ry="11"/></g>
+<g fill="#14284b" opacity=".18"><rect x="1430" y="352" width="5" height="38"/><ellipse cx="1432" cy="348" rx="52" ry="9"/></g></svg>
