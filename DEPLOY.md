@@ -57,3 +57,13 @@ Passwords are hashed with PBKDF2 (100,000 rounds, the maximum Workers allows). T
 - New pages: `#/match`, `#/sitemap`; five-category menu lives in `public/js/data/content.js` (`MENU`).
 - Members' match requests ("Help me reach this") arrive in Admin > Review > Match requests.
 - Deploy: `npx wrangler deploy`.
+
+## Update: photos, backgrounds, phone layout
+- Photo slots are listed in `public/assets/README.txt` (same file name = replaced).
+- Landscape backgrounds are SVG files in `public/assets/` (`bg-mountain.svg`, `bg-lake.svg`).
+- After adding or removing a JS file run `node tools/preload.mjs` (keeps pages loading fast).
+
+## Update: show links publicly (run BEFORE deploying)
+1. `npx wrangler d1 execute ligo --remote --file=migrate-v6.sql`
+2. `npx wrangler deploy`
+Admin accounts and the founder always show their links. For other members who offer the children program, an admin can press **Show links publicly** on the Members page.

@@ -25,8 +25,8 @@ const clean=(b,env)=>({name:String(b.name||'').slice(0,80),headline:String(b.hea
  links:Object.fromEntries(Object.entries(b.links||{}).filter(([,v])=>url(v)).slice(0,8)),
  skills:(Array.isArray(b.skills)?b.skills:[]).map(x=>String(x).trim().toLowerCase().slice(0,24)).filter(Boolean).slice(0,8),location:String(b.location||'').trim().slice(0,60),
  availability:['weekdays','weekends','flexible'].includes(b.availability)?b.availability:''});
-const strip=o=>RESTRICTED.some(r=>o.programs.includes(r))?{...o,links:{},video:'',restricted:true}:o;   // children/vulnerable: no direct contact, ever
-const full=r=>{const o=strip({slug:r.slug,founder:r.founder,...JSON.parse(r.live)});if(!r.founder)delete o.phone;return o};   // a phone number is only ever shown on the founder profile
+const strip=(o,r)=>RESTRICTED.some(k=>o.programs.includes(k))&&!(r.open||r.founder||r.role==='admin')?{...o,links:{},video:'',restricted:true}:o;   // children/vulnerable: no direct contact, ever
+const full=r=>{const o=strip({slug:r.slug,founder:r.founder,...JSON.parse(r.live)},r);if(!r.founder)delete o.phone;return o};   // a phone number is only ever shown on the founder profile
 const sum=r=>{const o=full(r);delete o.phone;return{...o,bio:undefined,summary:o.bio.slice(0,160)}};
 const enc=new TextEncoder(),DUMMY=new Uint8Array(16);   // password hashing: PBKDF2-SHA256, salted, iteration count stored with each hash
 const unhex=x=>Uint8Array.from(x.match(/../g).map(y=>parseInt(y,16)));
@@ -45,9 +45,9 @@ export default{async fetch(req,env,ctx){
   const me=await who(req,env),need=r=>{if(!me)throw new Error('Please sign in');if(r&&me.role!==r)throw new Error('Admins only')};
   const pr=await portal({env,req,P,M,me,body,J,need,h:{url,okPhoto:p=>okPhoto(p,env),SB:()=>SB(env)}});if(pr)return pr;
   if(M==='GET'&&P[0]==='team'){
-   if(P[1]){const r=await env.DB.prepare('SELECT * FROM profiles WHERE slug=?1 AND live IS NOT NULL AND hidden=0').bind(P[1]).first();return r?J(full(r)):J({error:'Not found'},404)}
+   if(P[1]){const r=await env.DB.prepare('SELECT p.*,(SELECT role FROM users u WHERE u.id=p.user_id) AS role FROM profiles p WHERE slug=?1 AND live IS NOT NULL AND hidden=0').bind(P[1]).first();return r?J(full(r)):J({error:'Not found'},404)}
    const g=u.searchParams.get('program')||'';
-   const {results}=await env.DB.prepare("SELECT * FROM profiles WHERE live IS NOT NULL AND hidden=0 AND (?1='' OR EXISTS(SELECT 1 FROM json_each(json_extract(live,'$.programs')) WHERE value=?1)) ORDER BY founder DESC,updated DESC LIMIT 200").bind(g).all();
+   const {results}=await env.DB.prepare("SELECT p.*,(SELECT role FROM users u WHERE u.id=p.user_id) AS role FROM profiles p WHERE live IS NOT NULL AND hidden=0 AND (?1='' OR EXISTS(SELECT 1 FROM json_each(json_extract(live,'$.programs')) WHERE value=?1)) ORDER BY founder DESC,updated DESC LIMIT 200").bind(g).all();
    return J(results.map(sum))}
   if(M==='POST'&&P[0]==='auth'&&P[1]==='login'){const b=await body(),e=String(b.email||'').trim().toLowerCase().slice(0,120),pw=String(b.password||'').slice(0,100),now=Date.now();
    const usr=await env.DB.prepare('SELECT * FROM users WHERE email=?1').bind(e).first();
@@ -105,7 +105,7 @@ export default{async fetch(req,env,ctx){
    if(M==='POST'&&P[1]==='decide'){const b=await body(),p=await env.DB.prepare('SELECT * FROM profiles WHERE slug=?1').bind(String(b.slug)).first();if(!p||!p.pending)return J({error:'Not found'},404);
     if(b.ok){const pd=JSON.parse(p.pending);if(pd.photo.startsWith('/api/media/')){const key=pd.photo.slice(11);
      const r=await fetch(env.SUPABASE_URL+'/storage/v1/object/copy',{method:'POST',headers:{...SB(env),'content-type':'application/json'},body:JSON.stringify({bucketId:'ligo-pending',sourceKey:key,destinationBucket:'ligo-public',destinationKey:key})});
-     if(!r.ok)return J({error:'Photo could not be published'},502);pd.photo=env.SUPABASE_URL+'/storage/v1/object/public/ligo-public/'+key;await env.DB.prepare("UPDATE media SET status='approved' WHERE key=?1").bind(key).run()}
+     if(!r.ok)return J({error:'Photo could not be published (storage said '+r.status+')'},502);pd.photo=env.SUPABASE_URL+'/storage/v1/object/public/ligo-public/'+key;await env.DB.prepare("UPDATE media SET status='approved' WHERE key=?1").bind(key).run()}
      await env.DB.prepare("UPDATE profiles SET live=?1,pending=NULL,note='' WHERE slug=?2").bind(JSON.stringify(pd),p.slug).run();await env.DB.prepare("UPDATE users SET status='active' WHERE id=?1").bind(p.user_id).run()}
     else await env.DB.prepare('UPDATE profiles SET note=?1 WHERE slug=?2').bind(String(b.reason||'Please revise and resubmit.').slice(0,300),p.slug).run();return J({ok:true})}
    if(M==='POST'&&P[1]==='invite'){const b=await body(),e=String(b.email||'').trim().toLowerCase().slice(0,120);   // creates the account, or resets its password, with a temporary password the admin passes on
