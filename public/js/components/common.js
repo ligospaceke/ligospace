@@ -20,8 +20,8 @@ export const Header=(cur,portal)=>{
  const nav=h('nav',{'aria-label':'Main',onclick:e=>{if(e.target.closest('a'))hd.classList.remove('open')}},h('ul',{},NAV.map(item),h('li',{class:'mob-only'},Link('/account',signed?'My dashboard':'Sign in','btn sm'))));
  const hd=h('header',{class:'top'},h('div',{class:'wrap'},h('a',{href:'#/',class:'brand'},Logo(),h('span',{},'L.I.G.O.',h('br'),'SPACE')),nav,ThemeToggle(),Link('/account',signed?'My dashboard':'Sign in','btn sm ghost acct'),Link('/match','Find opportunities','btn sm'),burger));
  return hd};
-export const Banner=t=>h('div',{class:'banner'},h('div',{class:'wrap'},h('h1',{},t),h('p',{class:'crumbs'},Link('/','Home'),' / '+t)));
-export const Head=(tag,title,cls='')=>h('div',{class:cls},h('span',{class:'tag'},tag),h('h2',{},title));
+export const Banner=(t,img)=>h('div',{class:'banner'+(img?' banner-img':''),style:img?'background-image:linear-gradient(180deg,rgba(58,15,10,.62),rgba(42,12,8,.9)),url(assets/'+img+'.jpg)':null},h('div',{class:'wrap'},h('h1',{class:'tsplit'},t),h('p',{class:'crumbs'},Link('/','Home'),' / '+t)));
+export const Head=(tag,title,cls='')=>h('div',{class:cls},h('span',{class:'tag tx'},tag),h('h2',{class:'tsplit'},title));
 export const Footer=()=>h('footer',{},h('div',{class:'wrap'},h('div',{class:'fgrid'},
  h('div',{},h('h3',{},'L.I.G.O. SPACE'),h('p',{},'Humanity First. Every Life Matters.'),h('p',{},'What Crowns Us: Love.')),
  h('div',{class:'flinks'},h('h3',{},'Explore'),[['/match','Find opportunities'],['/opportunities','Opportunities'],['/team','Talent'],['/stories','Stories'],['/events','Events'],['/impact','Impact'],['/engage/involve','Get involved'],['/engage/partner','Partner with us'],['/account','Sign in'],['/sitemap','Site map']].map(([p,t])=>Link(p,t))),

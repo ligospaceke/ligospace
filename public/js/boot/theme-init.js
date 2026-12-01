@@ -2,4 +2,4 @@
 (function(){var t=null;try{t=localStorage.getItem('ligo:theme')}catch(e){}
 var dark=t==='dark'||(t!=='light'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
 document.documentElement.setAttribute('data-theme',dark?'dark':'light');
-var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',dark?'#0f1a2b':'#14284b')})();
+var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',dark?'#2a0c08':'#4a1510')})();

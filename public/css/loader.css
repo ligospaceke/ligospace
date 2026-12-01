@@ -1,15 +1,13 @@
-/* L.I.G.O. loading screen. Every rule is scoped to .ligo-boot, so it can never change the site's own colours or layout. */
-.ligo-boot{min-height:100vh;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:24px;color:#fbf5ea;font-family:Georgia,"Times New Roman",serif;background:radial-gradient(circle at 50% 38%,#2f5088 0,#14284b 52%,#0c1a33 100%)}
-.ligo-boot svg{overflow:visible;filter:drop-shadow(0 0 22px rgba(232,176,75,.35))}
-.ligo-boot .lb-rays{transform-box:view-box;transform-origin:50% 50%;animation:lb-spin 16s linear infinite}
-.ligo-boot .lb-sun{transform-box:fill-box;transform-origin:center;animation:lb-pulse 2.2s ease-in-out infinite}
-.ligo-boot .lb-arm{animation:lb-rise 2.2s ease-in-out infinite}
-.ligo-boot .lb-word{font-size:1.55rem;font-weight:700;letter-spacing:.16em;color:#fff}
-.ligo-boot .lb-tag{font-size:.95rem;font-style:italic;color:#e8b04b}
-.ligo-boot .lb-bar{width:170px;height:4px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:6px}
-.ligo-boot .lb-bar i{display:block;height:100%;width:42%;border-radius:2px;background:linear-gradient(90deg,transparent,#e8b04b,transparent);animation:lb-slide 1.3s ease-in-out infinite}
-@keyframes lb-spin{to{transform:rotate(360deg)}}
-@keyframes lb-pulse{50%{transform:scale(1.18)}}
-@keyframes lb-rise{50%{transform:translateY(-3px)}}
-@keyframes lb-slide{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
-@media (prefers-reduced-motion:reduce){.ligo-boot *{animation:none!important}}
+/* L.I.G.O. loading screen: wine ground, a sun rising over a line. Every rule is scoped to .ligo-boot. */
+.ligo-boot{min-height:100vh;position:relative;display:grid;place-content:center;justify-items:center;gap:0;text-align:center;padding:24px;color:#fff;background:#4a1510;overflow:hidden;transition:opacity 1s ease,visibility 1s}
+:root[data-theme="dark"] .ligo-boot{background:#2a0c08}
+.ligo-boot.out{opacity:0;visibility:hidden}
+.ligo-boot .lb-sun{width:64px;height:32px;border-radius:64px 64px 0 0;background:#f4b6a0;transform:translateY(34px);opacity:0;animation:lb-rise 2.2s cubic-bezier(.22,.61,.24,1) .2s forwards}
+.ligo-boot .lb-line{width:150px;height:2px;background:#f4b6a0;transform:scaleX(0);animation:lb-line 1.6s ease .1s forwards}
+.ligo-boot .lb-word{margin-top:26px;font:600 .85rem Manrope,system-ui,sans-serif;letter-spacing:.34em;opacity:0;animation:lb-fade 1.4s ease 1s forwards}
+.ligo-boot .lb-tag{margin-top:10px;font:italic 500 1.15rem "Playfair Display",Georgia,serif;color:#f4b6a0;opacity:0;animation:lb-fade 1.4s ease 1.5s forwards}
+@keyframes lb-rise{to{transform:none;opacity:1}}
+@keyframes lb-line{to{transform:none}}
+@keyframes lb-fade{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.ligo-boot *{animation-duration:.01s!important;animation-delay:0s!important}}
+.ligo-boot.over{position:fixed;inset:0;z-index:9999}

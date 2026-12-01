@@ -1,0 +1,9 @@
+// js/components/tiles.js: big icon tiles for phones. One tap, one clear word each.
+import { h } from '../core/dom.js';
+import { api } from '../data/api.js';
+import { CONTACT } from '../data/contact.js';
+const I={find:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5',talent:'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3.5 3-6 6-6s6 2.5 6 6M17 11a2.5 2.5 0 1 0 0-5M17 14c3 0 5 2 5 5',work:'M3 8h18v12H3zM9 8V5h6v3M3 13h18',cal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',book:'M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.5 12 6zM12 6v14.5',heart:'M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z',link:'M10 14a4 4 0 0 0 5.5 0l3-3a4 4 0 0 0-5.5-5.5l-1 1M14 10a4 4 0 0 0-5.5 0l-3 3a4 4 0 0 0 5.5 5.5l1-1',call:'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z',user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-7 8-7s8 3 8 7'};
+export const ico=n=>{const d=document.createElement('div');d.innerHTML='<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+I[n]+'"/></svg>';return d.firstChild};
+export const Tiles=()=>{const me=api.signedIn();
+ const T=[['find','Find opportunities','#/match'],['work','Opportunities','#/opportunities'],['talent','See talent','#/team'],['cal','Events','#/events'],['book','Stories','#/stories'],['heart','Join us','#/engage/involve'],['link','Partner with us','#/engage/partner'],['user',me?'My page':'Sign in','#/account']];
+ return h('section',{class:'tilesec'},h('div',{class:'wrap'},h('h2',{class:'tilehead'},'What do you want to do?'),h('div',{class:'tiles'},T.map(([i,t,href],k)=>h('a',{class:'tile t'+(k%4),href},ico(i),h('span',{},t))),h('a',{class:'tile t0',href:'tel:'+CONTACT.tel},ico('call'),h('span',{},'Call us')))))};
